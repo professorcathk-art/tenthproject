@@ -5,34 +5,33 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-export const metadata = { title: "Contact" };
+export const metadata = { title: "聯絡我們" };
 
 export default function ContactPage({ searchParams }: { searchParams: { error?: string; success?: string } }) {
   return (
     <div className="mx-auto max-w-xl space-y-8">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">Contact</h1>
-        <p className="mt-2 text-muted-foreground">Hong Kong–based · English / 繁體中文</p>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">聯絡我們</h1>
+        <p className="mt-2 text-muted-foreground">香港基地 · 繁體中文為主</p>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           <li>
-            <span className="font-medium text-foreground">Email</span> — hello@tenthproject.com (replace with live
-            inbox when ready)
+            <span className="font-medium text-foreground">電郵</span> — hello@tenthproject.com（上線後請改為實際收件匣）
           </li>
           <li>
-            <span className="font-medium text-foreground">WhatsApp</span> — share on business channels when ready
+            <span className="font-medium text-foreground">WhatsApp</span> — 可於商務渠道提供
           </li>
           <li>
-            <span className="font-medium text-foreground">Social</span> — add LinkedIn / Instagram links here
+            <span className="font-medium text-foreground">社群</span> — 此處可加入 LinkedIn／Instagram 等連結
           </li>
         </ul>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
       {searchParams.success ? (
-        <p className="text-sm font-medium text-primary">Message received—we will get back to you shortly.</p>
+        <p className="text-sm font-medium text-primary">已收到訊息，我們會盡快回覆。</p>
       ) : null}
       <Card>
         <CardHeader>
-          <CardTitle>Send a message</CardTitle>
+          <CardTitle>查詢表單</CardTitle>
         </CardHeader>
         <CardContent>
           <form action={submitContactInquiryAction} className="space-y-4">

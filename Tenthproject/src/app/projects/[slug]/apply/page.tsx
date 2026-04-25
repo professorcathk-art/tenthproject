@@ -85,7 +85,7 @@ export default async function ApplyPage({ params, searchParams }: Props) {
               <Textarea id="value_bring" name="value_bring" rows={3} />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="portfolio_url">Portfolio／LinkedIn／網站</Label>
+              <Label htmlFor="portfolio_url">作品／LinkedIn／網站</Label>
               <Input id="portfolio_url" name="portfolio_url" type="url" />
             </div>
             <div className="space-y-2">

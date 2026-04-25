@@ -5,27 +5,27 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export const metadata = { title: "AI 顧問服務" };
 
 const services = [
-  "AI strategy call",
-  "Workflow audit",
-  "Automation design",
-  "AI agent implementation",
-  "Internal tool build",
-  "Team workshop / training",
-  "Monthly retainer",
+  "AI 策略諮詢",
+  "流程盤點",
+  "自動化設計",
+  "AI Agent 落地",
+  "內部工具開發",
+  "團隊工作坊／培訓",
+  "月度顧問合約",
 ];
 
 export default function ConsultingPage() {
   return (
     <div className="space-y-12">
       <section className="max-w-3xl space-y-4">
-        <h1 className="text-3xl font-bold">AI Agent Workflow Automation Consulting</h1>
+        <h1 className="text-3xl font-bold">AI Agent 與流程自動化顧問</h1>
         <p className="text-lg text-muted-foreground">
-          由朱 Sir 與 Chris 提供服務，幫你把 AI、workflow、process 與 automation 真正落地。
+          由朱 Sir 與 Chris 提供服務，幫你把 AI、流程、作業方式與自動化真正落地。
         </p>
         <ul className="list-inside list-disc space-y-2 text-sm text-muted-foreground">
-          <li>我們不只講 AI</li>
-          <li>協助 workflow audit、設計自動化、建立內部工具與 agents</li>
-          <li>為 founder／公司／團隊節省時間與成本</li>
+          <li>我們不只談概念，而是協助盤點、設計與交付</li>
+          <li>流程盤點、自動化設計、內部工具與 agents</li>
+          <li>適合創辦人、公司與團隊節省時間與成本</li>
         </ul>
         <div className="flex flex-wrap gap-3">
           <Button asChild size="lg">

@@ -6,17 +6,17 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "/dashboard", label: "Overview" },
-  { href: "/dashboard/projects", label: "My projects" },
-  { href: "/dashboard/applications", label: "Applications" },
-  { href: "/dashboard/events", label: "Events" },
-  { href: "/dashboard/bookings", label: "Advisory" },
+  { href: "/dashboard", label: "總覽" },
+  { href: "/dashboard/projects", label: "我的項目" },
+  { href: "/dashboard/applications", label: "我的申請" },
+  { href: "/dashboard/events", label: "活動報名" },
+  { href: "/dashboard/bookings", label: "顧問紀錄" },
 ];
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
   if (!supabase) {
-    return <div className="p-6 text-sm text-muted-foreground">Set Supabase environment variables to use the dashboard.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">請設定 Supabase 環境變數以使用後台。</div>;
   }
   const {
     data: { user },
@@ -26,7 +26,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   return (
     <div className="flex flex-col gap-8 lg:flex-row">
       <aside className="shrink-0 lg:w-52">
-        <p className="mb-3 text-xs text-muted-foreground">Signed in as {user.email}</p>
+        <p className="mb-3 text-xs text-muted-foreground">已登入：{user.email}</p>
         <nav className="flex flex-row flex-wrap gap-2 lg:flex-col lg:gap-1">
           {links.map((l) => (
             <Link
@@ -42,7 +42,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         </nav>
         <form action={signOutAction} className="mt-6">
           <Button type="submit" variant="outline" size="sm">
-            Sign out
+            登出
           </Button>
         </form>
       </aside>

@@ -54,7 +54,7 @@ export default async function DataRoomPage({ params }: Props) {
           </CardHeader>
           <CardContent className="space-y-2 text-sm text-muted-foreground">
             <p>{desk.description || "—"}</p>
-            <p>Deck／連結：{desk.deck_url || desk.funding_needs || "請與創辦人線下分享"}</p>
+            <p>簡報／連結：{desk.deck_url || desk.funding_needs || "請與創辦人線下分享"}</p>
           </CardContent>
         </Card>
         <Card>

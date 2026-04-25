@@ -6,13 +6,13 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const nav = [
-  { href: "/projects", label: "Projects" },
-  { href: "/consulting", label: "Advisory" },
-  { href: "/events", label: "Events" },
-  { href: "/courses", label: "Courses" },
-  { href: "/investors", label: "Investors" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/projects", label: "項目與路演" },
+  { href: "/consulting", label: "AI 顧問" },
+  { href: "/events", label: "活動" },
+  { href: "/courses", label: "課程" },
+  { href: "/investors", label: "投資者" },
+  { href: "/about", label: "關於" },
+  { href: "/contact", label: "聯絡" },
 ];
 
 function navActive(pathname: string, href: string) {
@@ -56,10 +56,10 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" className="hidden sm:inline-flex text-muted-foreground" asChild>
-            <Link href="/dashboard">Dashboard</Link>
+            <Link href="/dashboard">後台</Link>
           </Button>
           <Button size="sm" className="shadow-sm" asChild>
-            <Link href="/auth/login">Sign in</Link>
+            <Link href="/auth/login">登入</Link>
           </Button>
         </div>
       </div>

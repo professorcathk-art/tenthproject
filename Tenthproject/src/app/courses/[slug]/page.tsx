@@ -7,7 +7,12 @@ const COURSE = {
   slug: "vibe-coding",
   title: "Vibe Coding 實戰產品營",
   summary: "做出可收款產品，連接支付與資料，帶著信心上線。",
-  modules: ["Week 1: idea & positioning", "Week 2: MVP & auth", "Week 3: payments & data", "Week 4: launch & monetisation"],
+  modules: [
+    "第一週：想法與定位",
+    "第二週：MVP 與登入",
+    "第三週：付款與資料",
+    "第四週：上線與變現",
+  ],
 };
 
 type Props = { params: { slug: string } };

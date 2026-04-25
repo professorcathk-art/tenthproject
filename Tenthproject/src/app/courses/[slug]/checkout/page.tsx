@@ -42,7 +42,7 @@ export default function CourseCheckoutPage({ params }: { params: { slug: string 
       </div>
       <Card>
         <CardHeader>
-          <CardTitle>Stripe Checkout</CardTitle>
+          <CardTitle>Stripe 結帳</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {msg ? <p className="text-sm text-destructive">{msg}</p> : null}

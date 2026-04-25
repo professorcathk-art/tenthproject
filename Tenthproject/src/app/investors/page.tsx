@@ -10,7 +10,7 @@ export default function InvestorsPage({ searchParams }: { searchParams: { error?
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">Join the Tenthproject Investor Network</h1>
+        <h1 className="text-3xl font-bold">加入 Tenthproject 投資者網絡</h1>
         <p className="mt-3 text-muted-foreground">
           我們先建立專業網絡與興趣收集；日後再擴展 deal flow、篩選與私募市場編排。此表寫入{" "}
           <code className="text-xs">tp_investor_leads</code>。

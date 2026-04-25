@@ -9,67 +9,67 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-semibold tracking-tight text-foreground">Tenthproject</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Where founders meet capital—roadshows, diligence, and AI workflow advisory. Based in Hong Kong.
+            連結創辦人與資本—路演、盡職調查與 AI 流程顧問。香港出發，繁中為主。
           </p>
         </div>
         <div>
-          <p className="text-sm font-semibold text-foreground">Platform</p>
+          <p className="text-sm font-semibold text-foreground">平台</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
               <Link href="/projects" className="transition-colors hover:text-primary">
-                Browse projects
+                瀏覽項目
               </Link>
             </li>
             <li>
               <Link href="/projects/new" className="transition-colors hover:text-primary">
-                List a project
+                發佈項目
               </Link>
             </li>
             <li>
               <Link href="/dashboard" className="transition-colors hover:text-primary">
-                Dashboard
+                會員後台
               </Link>
             </li>
           </ul>
         </div>
         <div>
-          <p className="text-sm font-semibold text-foreground">Programs</p>
+          <p className="text-sm font-semibold text-foreground">服務</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
               <Link href="/consulting" className="transition-colors hover:text-primary">
-                AI & automation advisory
+                AI 與流程顧問
               </Link>
             </li>
             <li>
               <Link href="/events" className="transition-colors hover:text-primary">
-                Webinars
+                Webinar
               </Link>
             </li>
             <li>
               <Link href="/courses" className="transition-colors hover:text-primary">
-                Courses
+                課程
               </Link>
             </li>
           </ul>
         </div>
         <div>
-          <p className="text-sm font-semibold text-foreground">Contact</p>
+          <p className="text-sm font-semibold text-foreground">聯絡</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li>
               <Link href="/contact" className="transition-colors hover:text-primary">
-                Get in touch
+                聯絡我們
               </Link>
             </li>
             <li>
               <Link href="/investors" className="transition-colors hover:text-primary">
-                Investor network
+                投資者網絡
               </Link>
             </li>
           </ul>
         </div>
       </div>
       <p className="mx-auto mt-12 max-w-6xl px-4 text-center text-xs text-muted-foreground sm:px-6">
-        © {new Date().getFullYear()} Tenthproject · Hong Kong · Shares Supabase with the DeskerHK app.
+        © {new Date().getFullYear()} Tenthproject · 香港 · 與 DeskerHK 應用程式共用 Supabase 資料庫。
       </p>
     </footer>
   );

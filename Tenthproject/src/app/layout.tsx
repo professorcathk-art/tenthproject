@@ -11,11 +11,11 @@ const geistSans = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Tenthproject — Ideas, capital, and execution",
+    default: "Tenthproject — 連結靈感、資本與執行",
     template: "%s · Tenthproject",
   },
   description:
-    "Hong Kong–based platform for project roadshows, investor-ready workflows, secure data rooms, AI automation advisory, webinars, and courses.",
+    "香港出發的路演與機遇平台：項目發佈、投資人流程、安全資料室、AI 自動化顧問、Webinar 與課程。",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
 };
 

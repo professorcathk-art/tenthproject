@@ -45,8 +45,8 @@ export default function NewProjectPage({ searchParams }: { searchParams: { error
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                 defaultValue="project"
               >
-                <option value="project">項目 project</option>
-                <option value="roadshow">路演 roadshow</option>
+                <option value="project">項目</option>
+                <option value="roadshow">路演</option>
               </select>
             </div>
             <div className="space-y-2">
@@ -60,11 +60,11 @@ export default function NewProjectPage({ searchParams }: { searchParams: { error
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="stage">階段</Label>
-                <Input id="stage" name="stage" placeholder="idea / MVP / revenue / growth" />
+                <Input id="stage" name="stage" placeholder="例：構思／MVP／已有收入" />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="industry">行業（逗號分隔）</Label>
-                <Input id="industry" name="industry" placeholder="Fintech, SaaS" />
+                <Input id="industry" name="industry" placeholder="例：金融科技、SaaS（逗號分隔）" />
               </div>
             </div>
             <div className="space-y-2">
@@ -100,7 +100,7 @@ export default function NewProjectPage({ searchParams }: { searchParams: { error
                 <Input id="founder_whatsapp" name="founder_whatsapp" />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="deck_url">Deck／連結</Label>
+                <Label htmlFor="deck_url">簡報／連結</Label>
                 <Input id="deck_url" name="deck_url" type="url" placeholder="https://…" />
               </div>
             </div>

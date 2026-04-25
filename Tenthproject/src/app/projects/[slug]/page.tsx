@@ -15,7 +15,10 @@ export async function generateMetadata({ params }: Props) {
   return { title: d?.name || "項目" };
 }
 
-export default async function ProjectDetailPage({ params, searchParams }: Props & { searchParams: { created?: string } }) {
+export default async function ProjectDetailPage({
+  params,
+  searchParams,
+}: Props & { searchParams: { error?: string } }) {
   const supabase = await createClient();
   if (!supabase) notFound();
   const desk = await getDeskBySlug(supabase, params.slug);
@@ -25,8 +28,10 @@ export default async function ProjectDetailPage({ params, searchParams }: Props 
 
   return (
     <div className="space-y-8">
-      {searchParams.created ? (
-        <p className="rounded-lg border border-secondary/40 bg-secondary/10 px-4 py-3 text-sm">項目已建立。</p>
+      {searchParams.error ? (
+        <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          {searchParams.error}
+        </p>
       ) : null}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>

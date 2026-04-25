@@ -24,7 +24,7 @@ function LoginForm() {
     setLoading(true);
     const sb = createClient();
     if (!sb) {
-      setError("缺少 Supabase 公開金鑰設定。");
+      setError("Missing Supabase configuration (NEXT_PUBLIC_* keys).");
       setLoading(false);
       return;
     }
@@ -39,15 +39,16 @@ function LoginForm() {
   }
 
   return (
-    <Card className="mx-auto max-w-md">
+    <Card className="mx-auto max-w-md border-border/80 shadow-soft">
       <CardHeader>
-        <CardTitle>登入</CardTitle>
+        <CardTitle className="text-2xl tracking-tight">Sign in</CardTitle>
+        <p className="text-sm text-muted-foreground">使用已註冊電郵進入 Dashboard · Use your registered email</p>
       </CardHeader>
       <CardContent>
         <form onSubmit={onSubmit} className="space-y-4">
           {error ? <p className="text-sm text-destructive">{error}</p> : null}
           <div className="space-y-2">
-            <Label htmlFor="email">電郵</Label>
+            <Label htmlFor="email">Email</Label>
             <Input
               id="email"
               type="email"
@@ -58,7 +59,7 @@ function LoginForm() {
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password">密碼</Label>
+            <Label htmlFor="password">Password</Label>
             <Input
               id="password"
               type="password"
@@ -68,14 +69,14 @@ function LoginForm() {
               required
             />
           </div>
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? "登入中…" : "登入"}
+          <Button type="submit" className="w-full shadow-sm" disabled={loading}>
+            {loading ? "Signing in…" : "Sign in"}
           </Button>
-          <p className="text-center text-xs text-muted-foreground">
-            未有帳戶？請先於 DeskerHK 應用或 Supabase Auth 註冊。
+          <p className="text-center text-xs leading-relaxed text-muted-foreground">
+            New here? Create an account via the DeskerHK app or your Supabase Auth flow first.
           </p>
           <Button variant="outline" type="button" className="w-full" asChild>
-            <Link href="/">返回首頁</Link>
+            <Link href="/">Back to home</Link>
           </Button>
         </form>
       </CardContent>
@@ -86,7 +87,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <div className="mx-auto max-w-lg py-8">
-      <Suspense fallback={<p className="text-center text-sm text-muted-foreground">載入…</p>}>
+      <Suspense fallback={<p className="text-center text-sm text-muted-foreground">Loading…</p>}>
         <LoginForm />
       </Suspense>
     </div>

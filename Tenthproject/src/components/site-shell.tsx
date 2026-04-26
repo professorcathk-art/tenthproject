@@ -4,7 +4,7 @@ export { SiteHeader } from "@/components/site-header";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/80 bg-muted/30 py-14">
+    <footer className="border-t border-border/70 bg-card py-14">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
           <p className="text-sm font-semibold tracking-tight text-foreground">Tenthproject</p>

@@ -31,6 +31,27 @@ export function deskSlug(d: Pick<DeskRow, "id" | "website_slug" | "public_link_s
   return d.id;
 }
 
+export type FounderPreview = {
+  id: string;
+  display_name: string | null;
+  username: string;
+};
+
+/** Map founder_id → public profile fields for project cards. */
+export async function fetchFounderMap(
+  supabase: SupabaseClient,
+  founderIds: string[]
+): Promise<Record<string, FounderPreview>> {
+  const unique = Array.from(new Set(founderIds)).filter(Boolean);
+  if (unique.length === 0) return {};
+  const { data, error } = await supabase.from("users").select("id, display_name, username").in("id", unique);
+  if (error) {
+    console.warn("fetchFounderMap", error.message);
+    return {};
+  }
+  return Object.fromEntries((data ?? []).map((u) => [u.id, u as FounderPreview]));
+}
+
 export async function listPublicDesks(supabase: SupabaseClient): Promise<DeskRow[]> {
   const { data, error } = await supabase
     .from("desks")

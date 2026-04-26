@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { INDUSTRY_OPTIONS, STAGE_OPTIONS } from "@/lib/field-options";
+import { combineE164 } from "@/lib/phone";
 import { slugify } from "@/lib/utils";
 
 function industryLabel(value: string): string {
@@ -12,18 +13,6 @@ function industryLabel(value: string): string {
 
 function stageLabel(value: string): string {
   return STAGE_OPTIONS.find((o) => o.value === value)?.label ?? value;
-}
-
-function combineE164(country: string, local: string): string | null {
-  const trimmed = local.replace(/\s/g, "");
-  if (!trimmed) return null;
-  if (country === "other") {
-    if (!/^\+\d{8,16}$/.test(trimmed)) return null;
-    return trimmed;
-  }
-  const digits = trimmed.replace(/\D/g, "").replace(/^0+/, "");
-  if (digits.length < 6 || digits.length > 15) return null;
-  return `${country}${digits}`;
 }
 
 function parseRoleNeedsJson(raw: string): { ok: true; summary: string } | { ok: false; error: string } {

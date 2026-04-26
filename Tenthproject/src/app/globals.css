@@ -8,26 +8,26 @@
   }
 
   :root {
-    /* Light canvas: cool off-white (Apple-like) */
-    --background: 210 24% 97%;
-    --foreground: 222 47% 11%;
+    /* Light canvas: white + soft grey (#F8F9FA) */
+    --background: 210 20% 98%;
+    --foreground: 0 0% 20%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    /* Primary: confident blue (tech / product) */
-    --primary: 221 83% 53%;
+    --card-foreground: 0 0% 20%;
+    /* Primary: trustworthy sage green #55A675 */
+    --primary: 144 32% 49%;
     --primary-foreground: 0 0% 100%;
-    /* Secondary: electric violet for accents & secondary CTAs */
-    --secondary: 262 83% 58%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 214 32% 93%;
-    --muted-foreground: 215 16% 42%;
-    --accent: 214 95% 92%;
-    --accent-foreground: 222 47% 14%;
+    /* Secondary: soft mint surfaces & secondary CTAs */
+    --secondary: 144 28% 93%;
+    --secondary-foreground: 156 35% 22%;
+    --muted: 210 16% 96%;
+    --muted-foreground: 215 12% 40%;
+    --accent: 144 30% 94%;
+    --accent-foreground: 156 32% 20%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 221 83% 53%;
+    --border: 210 14% 90%;
+    --input: 210 14% 90%;
+    --ring: 144 32% 49%;
     --radius: 0.75rem;
   }
 

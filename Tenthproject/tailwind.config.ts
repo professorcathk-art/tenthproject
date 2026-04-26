@@ -10,11 +10,17 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: [
+          "var(--font-noto-tc)",
+          "var(--font-inter)",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
       },
       boxShadow: {
-        soft: "0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06)",
-        glow: "0 0 0 1px rgb(59 130 246 / 0.12), 0 12px 40px rgb(37 99 235 / 0.08)",
+        soft: "0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px rgb(15 23 42 / 0.05)",
+        glow: "0 0 0 1px rgb(85 166 117 / 0.2), 0 14px 36px rgb(85 166 117 / 0.1)",
       },
       colors: {
         border: "hsl(var(--border))",

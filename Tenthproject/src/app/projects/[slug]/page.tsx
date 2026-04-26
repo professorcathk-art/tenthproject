@@ -40,7 +40,9 @@ export default async function ProjectDetailPage({
             <Badge>{desk.listing_kind === "roadshow" ? "路演" : "項目"}</Badge>
             <Badge variant="outline">{desk.status}</Badge>
             {desk.listing_format ? (
-              <Badge variant="secondary">{listingFormatLabel(desk.listing_format)}</Badge>
+              <Badge variant="outline" className="font-normal">
+                {listingFormatLabel(desk.listing_format)}
+              </Badge>
             ) : null}
             {desk.location_mode ? (
               <Badge variant="outline">{meetingModeLabel(desk.location_mode)}</Badge>
@@ -56,13 +58,13 @@ export default async function ProjectDetailPage({
           <Button asChild className="min-h-11 w-full sm:w-auto">
             <Link href={`/projects/${deskSlug(desk)}/apply`}>申請加入</Link>
           </Button>
-          <Button variant="outline" asChild className="min-h-11 w-full sm:w-auto">
+          <Button variant="secondary" asChild className="min-h-11 w-full border border-border sm:w-auto">
             <Link href={`/projects/${deskSlug(desk)}/dataroom`}>資料室</Link>
           </Button>
         </div>
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className="border-border/80 shadow-soft lg:col-span-2">
           <CardHeader>
             <CardTitle>項目說明</CardTitle>
           </CardHeader>
@@ -98,7 +100,7 @@ export default async function ProjectDetailPage({
             ) : null}
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-border/80 shadow-soft">
           <CardHeader>
             <CardTitle>開放角色</CardTitle>
           </CardHeader>

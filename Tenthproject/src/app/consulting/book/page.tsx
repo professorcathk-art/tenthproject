@@ -12,13 +12,15 @@ export default function ConsultingBookPage({ searchParams }: { searchParams: { e
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">預約／提交需求</h1>
-        <p className="mt-2 text-sm text-muted-foreground">資料寫入 <code className="text-xs">tp_consulting_leads</code>。</p>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">預約／提交需求</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          填寫後團隊會於工作日檢視，並以電郵或 WhatsApp 與你跟進下一步（通話或書面提案視乎個案）。
+        </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card>
+      <Card className="border-border/80 shadow-sm">
         <CardHeader>
-          <CardTitle>表單</CardTitle>
+          <CardTitle>顧問需求表</CardTitle>
         </CardHeader>
         <CardContent>
           <form action={submitConsultingLeadAction} className="space-y-4">

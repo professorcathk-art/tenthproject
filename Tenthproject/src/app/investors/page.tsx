@@ -11,13 +11,13 @@ export default function InvestorsPage({ searchParams }: { searchParams: { error?
     <div className="mx-auto max-w-2xl space-y-8">
       <div>
         <h1 className="text-3xl font-bold">加入 Tenthproject 投資者網絡</h1>
-        <p className="mt-3 text-muted-foreground">
-          我們先建立專業網絡與興趣收集；日後再擴展 deal flow、篩選與私募市場編排。此表寫入{" "}
-          <code className="text-xs">tp_investor_leads</code>。
+        <p className="mt-3 text-pretty text-muted-foreground">
+          登記後我們會按你的偏好與階段，在合適時機分享路演邀請與項目資訊（你可隨時於通訊中退訂）。資料僅供 Tenthproject
+          內部配對使用。
         </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card>
+      <Card className="border-border/80 shadow-sm">
         <CardHeader>
           <CardTitle>登記興趣</CardTitle>
         </CardHeader>
@@ -48,7 +48,7 @@ export default function InvestorsPage({ searchParams }: { searchParams: { error?
               <Input id="preferred_stage" name="preferred_stage" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="ticket_range">票據規模區間</Label>
+              <Label htmlFor="ticket_range">單筆投資規模區間</Label>
               <Input id="ticket_range" name="ticket_range" />
             </div>
             <div className="space-y-2">

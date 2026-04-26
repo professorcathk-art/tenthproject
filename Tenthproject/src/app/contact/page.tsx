@@ -12,21 +12,21 @@ export default function ContactPage({ searchParams }: { searchParams: { error?: 
     <div className="mx-auto max-w-xl space-y-8">
       <div>
         <h1 className="text-3xl font-bold tracking-tight text-foreground">聯絡我們</h1>
-        <p className="mt-2 text-muted-foreground">香港基地 · 繁體中文為主</p>
+        <p className="mt-2 text-muted-foreground">商務查詢、合作提案與一般用戶支援。我們會以繁體中文為主回覆。</p>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           <li>
-            <span className="font-medium text-foreground">電郵</span> — hello@tenthproject.com（上線後請改為實際收件匣）
+            <span className="font-medium text-foreground">電郵</span> — hello@tenthproject.com（建議優先使用下方表單，以便分類跟進）
           </li>
           <li>
-            <span className="font-medium text-foreground">WhatsApp</span> — 可於商務渠道提供
+            <span className="font-medium text-foreground">WhatsApp</span> — 商務與活動聯絡可於表單中留下號碼
           </li>
           <li>
-            <span className="font-medium text-foreground">社群</span> — 此處可加入 LinkedIn／Instagram 等連結
+            <span className="font-medium text-foreground">社群</span> — LinkedIn、Instagram 等連結將陸續於此頁更新
           </li>
         </ul>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card>
+      <Card className="border-border/80 shadow-sm">
         <CardHeader>
           <CardTitle>查詢表單</CardTitle>
         </CardHeader>

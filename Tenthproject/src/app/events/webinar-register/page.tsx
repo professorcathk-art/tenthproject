@@ -12,15 +12,15 @@ export default function WebinarRegisterPage({ searchParams }: { searchParams: { 
     <div className="mx-auto max-w-xl space-y-8">
       <div>
         <h1 className="text-3xl font-bold">免費報名 Tenthproject Webinar</h1>
-        <p className="mt-3 text-muted-foreground">
-          先了解我們如何用 AI、vibe coding 與 real-world product thinking 建立可變現工具站。完成 Webinar 後，我們才會向合適對象發送課程付款連結。
+        <p className="mt-3 text-pretty text-muted-foreground">
+          以實例拆解我們如何結合 AI、快速原型與產品思維，打造可持續變現的網上工具與流程。活動後僅向合適參加者發送付費課程連結，以保持節奏與品質。
         </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card>
+      <Card className="border-border/80 shadow-sm">
         <CardHeader>
           <CardTitle>報名資料</CardTitle>
-          <CardDescription>需設定環境變數 NEXT_PUBLIC_WEBINAR_EVENT_ID 指向 tp_events 一筆活動的 UUID。</CardDescription>
+          <CardDescription>提交後你會收到確認與活動詳情（請留意電郵及垃圾郵件匣）。</CardDescription>
         </CardHeader>
         <CardContent>
           <form action={submitWebinarInterestAction} className="space-y-4">

@@ -4,6 +4,7 @@ import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { mapAuthErrorMessage } from "@/lib/auth-errors";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -31,7 +32,7 @@ function LoginForm() {
     const { error: err } = await sb.auth.signInWithPassword({ email, password });
     setLoading(false);
     if (err) {
-      setError(err.message);
+      setError(mapAuthErrorMessage(err.message));
       return;
     }
     router.push(next);
@@ -42,7 +43,7 @@ function LoginForm() {
     <Card className="mx-auto max-w-md border-border/80 shadow-soft">
       <CardHeader>
         <CardTitle className="text-2xl tracking-tight">登入</CardTitle>
-        <p className="text-sm text-muted-foreground">使用已註冊電郵進入後台</p>
+        <p className="text-sm text-muted-foreground">使用已註冊電郵與密碼登入，以管理項目與申請。</p>
       </CardHeader>
       <CardContent>
         <form onSubmit={onSubmit} className="space-y-4">
@@ -73,7 +74,7 @@ function LoginForm() {
             {loading ? "登入中…" : "登入"}
           </Button>
           <p className="text-center text-xs leading-relaxed text-muted-foreground">
-            尚未有帳戶？請先透過 DeskerHK 應用程式或你們的 Supabase Auth 流程註冊。
+            尚未有帳戶？請透過 Tenthproject 合作渠道或 DeskerHK 流動應用程式完成註冊；網上註冊開放時將於此頁更新。
           </p>
           <Button variant="outline" type="button" className="w-full" asChild>
             <Link href="/">返回首頁</Link>

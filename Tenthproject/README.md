@@ -31,3 +31,5 @@ npm run dev
 若仍見 **404: NOT_FOUND**，請確認 Vercel 專案未把 **Root Directory** 設錯；詳見上層 [`VERCEL.md`](../VERCEL.md)。
 
 設定與 `.env.example` 相同之環境變數，並於 Stripe Dashboard 設定 Webhook 指向 `/api/stripe/webhook`。
+
+營運監控可對 `GET /api/health` 發請求（回傳 JSON、`Cache-Control: no-store`）。

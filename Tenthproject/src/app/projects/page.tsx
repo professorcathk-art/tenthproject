@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { deskSlug, listPublicDesks, type DeskRow } from "@/lib/data/desks";
+import { meetingModeLabel } from "@/lib/field-options";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,8 +31,8 @@ export default async function ProjectsPage() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-3xl font-bold">公開項目與路演</h1>
-          <p className="mt-2 text-muted-foreground">
-            與 DeskerHK 應用共用資料庫中的 <code className="text-xs">desks</code> 招募中項目。
+          <p className="mt-2 max-w-2xl text-pretty text-muted-foreground">
+            以下為目前公開招募中的團隊與項目；與 DeskerHK 應用程式使用同一帳戶體系，資料即時同步。
           </p>
         </div>
         <Button asChild>
@@ -46,12 +47,12 @@ export default async function ProjectsPage() {
             const slug = deskSlug(d);
             return (
               <li key={d.id}>
-                <Card className="h-full">
+                <Card className="h-full border-border/80 shadow-sm transition-shadow hover:shadow-soft">
                   <CardHeader>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge variant="secondary">{kindLabel(d)}</Badge>
                       <Badge variant="outline">{d.listing_stage || "—"}</Badge>
-                      <Badge variant="muted">{d.location_mode || "online"}</Badge>
+                      <Badge variant="muted">{meetingModeLabel(d.location_mode) || "—"}</Badge>
                     </div>
                     <CardTitle className="mt-2">{d.name}</CardTitle>
                     <CardDescription className="line-clamp-2">{d.pitch}</CardDescription>

@@ -40,7 +40,7 @@ export default function ConsultingPage() {
         <h2 className="text-xl font-semibold">服務類型</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {services.map((s) => (
-            <Card key={s}>
+            <Card key={s} className="border-border/80 shadow-sm">
               <CardHeader>
                 <CardTitle className="text-base">{s}</CardTitle>
               </CardHeader>

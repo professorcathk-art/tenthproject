@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-semibold tracking-tight text-foreground">Tenthproject</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            連結創辦人與資本—路演、盡職調查與 AI 流程顧問。香港出發，繁中為主。
+            連結創辦人與資本：路演、盡職調查與 AI 流程顧問。香港出發，以繁體中文為主。
           </p>
         </div>
         <div>
@@ -69,7 +69,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="mx-auto mt-12 max-w-6xl px-4 text-center text-xs text-muted-foreground sm:px-6">
-        © {new Date().getFullYear()} Tenthproject · 香港 · 與 DeskerHK 應用程式共用 Supabase 資料庫。
+        © {new Date().getFullYear()} Tenthproject · 香港 · 與 DeskerHK 應用程式帳戶與項目資料互通。
       </p>
     </footer>
   );

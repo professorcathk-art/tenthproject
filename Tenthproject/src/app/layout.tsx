@@ -26,7 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="zh-Hant">
       <body className={`${geistSans.variable} font-sans antialiased`}>
         <SiteHeader />
-        <main className="mx-auto min-h-[calc(100vh-8rem)] max-w-6xl px-4 py-10 sm:px-6 lg:py-12">{children}</main>
+        <main className="mx-auto min-h-[calc(100vh-8rem)] w-full min-w-0 max-w-6xl px-3 py-8 sm:px-6 sm:py-10 lg:py-12">
+          {children}
+        </main>
         <SiteFooter />
       </body>
     </html>

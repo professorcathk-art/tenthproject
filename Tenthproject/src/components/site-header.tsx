@@ -107,7 +107,7 @@ export function SiteHeader() {
           />
           <div
             id="mobile-nav"
-            className="fixed inset-x-0 top-14 z-50 border-b border-border/80 bg-card/95 p-4 shadow-soft backdrop-blur-xl md:hidden"
+            className="fixed inset-x-0 top-14 z-50 max-h-[min(70vh,calc(100dvh-3.5rem))] overflow-y-auto border-b border-border/80 bg-card/95 p-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-soft backdrop-blur-xl md:hidden"
             role="dialog"
             aria-label="行動版選單"
           >

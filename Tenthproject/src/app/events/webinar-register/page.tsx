@@ -48,7 +48,9 @@ export default function WebinarRegisterPage({ searchParams }: { searchParams: { 
               <Label htmlFor="hear_about">如何得知我們</Label>
               <Input id="hear_about" name="hear_about" />
             </div>
-            <Button type="submit">提交報名</Button>
+            <Button type="submit" className="min-h-11 w-full sm:w-auto">
+              提交報名
+            </Button>
           </form>
         </CardContent>
       </Card>

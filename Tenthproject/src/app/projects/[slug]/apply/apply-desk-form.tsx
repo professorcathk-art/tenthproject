@@ -25,9 +25,9 @@ export function ApplyDeskForm({
   initialError?: string;
 }) {
   return (
-    <div className="mx-auto max-w-xl space-y-6">
+    <div className="mx-auto min-w-0 max-w-xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">申請加入：{deskName}</h1>
+        <h1 className="text-balance break-words text-xl font-bold tracking-tight sm:text-2xl">申請加入：{deskName}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           以下欄位皆為必填。申請會寫入資料庫並通知創辦人審批；請勿提交與項目無關的內容。
         </p>
@@ -129,11 +129,11 @@ export function ApplyDeskForm({
               <Label htmlFor="availability">可配合時間／時區 *</Label>
               <Input id="availability" name="availability" required placeholder="例：週末晚上、香港時間平日上午" />
             </div>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <Button type="submit" className="shadow-sm">
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap">
+              <Button type="submit" className="min-h-11 w-full shadow-sm sm:w-auto">
                 送出申請
               </Button>
-              <Button variant="outline" type="button" asChild>
+              <Button variant="outline" type="button" className="min-h-11 w-full sm:w-auto" asChild>
                 <Link href={`/projects/${slug}`}>返回項目</Link>
               </Button>
             </div>

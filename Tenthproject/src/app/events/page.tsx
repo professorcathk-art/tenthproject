@@ -42,11 +42,11 @@ export default async function EventsPage({ searchParams }: { searchParams: { err
                   <CardDescription>{e.starts_at || "日期待定"}</CardDescription>
                 </CardHeader>
                 <CardContent className="text-sm text-muted-foreground">{e.summary}</CardContent>
-                <CardFooter>
-                  <Button asChild variant="outline" size="sm">
+                <CardFooter className="sm:flex-row">
+                  <Button asChild variant="outline" size="sm" className="min-h-10 w-full sm:w-auto">
                     <Link href={`/events/${e.slug}`}>詳情</Link>
                   </Button>
-                  <Button asChild size="sm" className="ml-2">
+                  <Button asChild size="sm" className="min-h-10 w-full sm:w-auto">
                     <Link href={`/events/${e.slug}/register`}>報名</Link>
                   </Button>
                 </CardFooter>

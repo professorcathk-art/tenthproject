@@ -68,10 +68,14 @@ export default function ConsultingBookPage({ searchParams }: { searchParams: { e
               <Label htmlFor="notes">附件說明</Label>
               <Textarea id="notes" name="notes" rows={3} />
             </div>
-            <Button type="submit">提交</Button>
-            <Button variant="outline" type="button" asChild className="ml-2">
-              <Link href="/consulting">返回</Link>
-            </Button>
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row">
+              <Button type="submit" className="min-h-11 w-full sm:w-auto">
+                提交
+              </Button>
+              <Button variant="outline" type="button" className="min-h-11 w-full sm:w-auto" asChild>
+                <Link href="/consulting">返回</Link>
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>

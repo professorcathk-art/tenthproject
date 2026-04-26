@@ -28,7 +28,7 @@ export default async function ProjectDetailPage({
   const { data: roles } = await supabase.from("desk_roles").select("*").eq("desk_id", desk.id);
 
   return (
-    <div className="space-y-8">
+    <div className="min-w-0 space-y-8">
       {searchParams.error ? (
         <p className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           {searchParams.error}
@@ -49,14 +49,14 @@ export default async function ProjectDetailPage({
               <Badge variant="outline">{visibilityLabel(desk.listing_visibility)}</Badge>
             ) : null}
           </div>
-          <h1 className="mt-3 text-3xl font-bold">{desk.name}</h1>
-          <p className="mt-2 text-lg text-muted-foreground">{desk.pitch}</p>
+          <h1 className="mt-3 text-balance break-words text-2xl font-bold sm:text-3xl">{desk.name}</h1>
+          <p className="mt-2 text-pretty text-base text-muted-foreground sm:text-lg">{desk.pitch}</p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-          <Button asChild>
+        <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:items-end">
+          <Button asChild className="min-h-11 w-full sm:w-auto">
             <Link href={`/projects/${deskSlug(desk)}/apply`}>申請加入</Link>
           </Button>
-          <Button variant="outline" asChild>
+          <Button variant="outline" asChild className="min-h-11 w-full sm:w-auto">
             <Link href={`/projects/${deskSlug(desk)}/dataroom`}>資料室</Link>
           </Button>
         </div>

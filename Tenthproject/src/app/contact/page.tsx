@@ -56,7 +56,9 @@ export default function ContactPage({ searchParams }: { searchParams: { error?: 
               <Label htmlFor="phone">備註電話（可選）</Label>
               <Input id="phone" name="phone" />
             </div>
-            <Button type="submit">送出</Button>
+            <Button type="submit" className="min-h-11 w-full sm:w-auto">
+              送出
+            </Button>
           </form>
         </CardContent>
       </Card>

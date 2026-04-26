@@ -52,10 +52,14 @@ export default async function EventRegisterPage({ params, searchParams }: Props)
               <Label htmlFor="hear_about">如何得知我們</Label>
               <Input id="hear_about" name="hear_about" />
             </div>
-            <Button type="submit">送出</Button>
-            <Button variant="outline" type="button" asChild className="ml-2">
-              <Link href={`/events/${params.slug}`}>返回</Link>
-            </Button>
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row">
+              <Button type="submit" className="min-h-11 w-full sm:w-auto">
+                送出
+              </Button>
+              <Button variant="outline" type="button" className="min-h-11 w-full sm:w-auto" asChild>
+                <Link href={`/events/${params.slug}`}>返回</Link>
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>

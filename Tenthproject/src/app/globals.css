@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    overflow-x: clip;
+  }
+
   :root {
     /* Light canvas: cool off-white (Apple-like) */
     --background: 210 24% 97%;

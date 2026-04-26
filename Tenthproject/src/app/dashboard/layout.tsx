@@ -28,24 +28,26 @@ export default async function DashboardLayout({ children }: { children: React.Re
   if (!onboarded) redirect("/onboarding?next=" + encodeURIComponent("/dashboard"));
 
   return (
-    <div className="flex flex-col gap-8 lg:flex-row">
-      <aside className="shrink-0 lg:w-52">
-        <p className="mb-3 text-xs text-muted-foreground">已登入：{user.email}</p>
-        <nav className="flex flex-row flex-wrap gap-2 lg:flex-col lg:gap-1">
+    <div className="flex min-w-0 flex-col gap-8 lg:flex-row">
+      <aside className="w-full min-w-0 shrink-0 lg:w-52">
+        <p className="mb-3 max-w-full truncate text-xs text-muted-foreground" title={user.email ?? undefined}>
+          已登入：{user.email}
+        </p>
+        <nav className="flex flex-row flex-wrap gap-1.5 lg:flex-col lg:gap-1">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+                "min-h-10 rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground lg:py-2"
               )}
             >
               {l.label}
             </Link>
           ))}
         </nav>
-        <form action={signOutAction} className="mt-6">
-          <Button type="submit" variant="outline" size="sm">
+        <form action={signOutAction} className="mt-6 max-w-xs">
+          <Button type="submit" variant="outline" size="sm" className="min-h-10 w-full sm:w-auto">
             登出
           </Button>
         </form>

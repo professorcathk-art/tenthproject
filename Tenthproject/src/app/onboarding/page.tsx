@@ -38,7 +38,7 @@ export default async function OnboardingPage({
   if (done) redirect(next.startsWith("/") ? next : "/dashboard");
 
   return (
-    <div className="mx-auto max-w-lg space-y-6">
+    <div className="mx-auto min-w-0 max-w-lg space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">歡迎使用 Tenthproject</h1>
         <p className="mt-2 text-sm text-muted-foreground">

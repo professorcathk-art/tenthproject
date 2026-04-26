@@ -42,14 +42,14 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-8">
+    <div className="mx-auto min-w-0 max-w-2xl space-y-8">
       {initialError ? (
         <p className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {initialError}
         </p>
       ) : null}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">發佈項目／路演</h1>
+        <h1 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">發佈項目／路演</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           以下欄位皆為必填。WhatsApp 僅供平台管理員於必要時聯絡你（例如審核或風險通報），不會公開顯示於項目頁。
         </p>
@@ -165,16 +165,16 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
             </div>
 
             <div className="space-y-3 rounded-lg border border-border/80 bg-muted/20 p-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <Label>需要的角色 × 人數 *</Label>
-                <Button type="button" variant="outline" size="sm" onClick={addRole}>
+                <Button type="button" variant="outline" size="sm" className="w-full shrink-0 sm:w-auto" onClick={addRole}>
                   新增一列
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">至少一列；例：「前端工程師」× 1。</p>
               <ul className="space-y-3">
                 {roles.map((row, i) => (
-                  <li key={i} className="flex flex-wrap items-end gap-2">
+                  <li key={i} className="flex flex-col gap-2 rounded-lg border border-border/60 bg-background/50 p-3 sm:flex-row sm:flex-wrap sm:items-end sm:border-0 sm:bg-transparent sm:p-0">
                     <div className="min-w-0 flex-1 space-y-1">
                       <span className="text-xs text-muted-foreground">角色名稱</span>
                       <Input
@@ -184,7 +184,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                         aria-label={`角色 ${i + 1} 名稱`}
                       />
                     </div>
-                    <div className="w-24 space-y-1">
+                    <div className="w-full space-y-1 sm:w-24">
                       <span className="text-xs text-muted-foreground">人數</span>
                       <Input
                         type="number"
@@ -196,7 +196,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                       />
                     </div>
                     {roles.length > 1 ? (
-                      <Button type="button" variant="ghost" size="sm" onClick={() => removeRole(i)}>
+                      <Button type="button" variant="ghost" size="sm" className="self-start sm:self-end" onClick={() => removeRole(i)}>
                         移除
                       </Button>
                     ) : null}
@@ -278,20 +278,20 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                   </option>
                 ))}
               </select>
-              <ul className="list-inside list-disc space-y-1 text-xs text-muted-foreground">
+              <ul className="list-disc space-y-2 pl-5 text-xs leading-relaxed text-muted-foreground">
                 {VISIBILITY_OPTIONS.map((o) => (
-                  <li key={o.value}>
+                  <li key={o.value} className="break-words pl-0.5">
                     <span className="font-medium text-foreground">{o.label}</span>：{o.hint}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button type="submit" className="shadow-sm">
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap">
+              <Button type="submit" className="min-h-11 w-full shadow-sm sm:w-auto">
                 建立項目
               </Button>
-              <Button variant="outline" type="button" asChild>
+              <Button variant="outline" type="button" className="min-h-11 w-full sm:w-auto" asChild>
                 <Link href="/projects">取消</Link>
               </Button>
             </div>

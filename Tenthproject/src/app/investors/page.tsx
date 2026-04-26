@@ -65,7 +65,9 @@ export default function InvestorsPage({ searchParams }: { searchParams: { error?
                 <option value="yes">是</option>
               </select>
             </div>
-            <Button type="submit">提交</Button>
+            <Button type="submit" className="min-h-11 w-full sm:w-auto">
+              提交
+            </Button>
           </form>
         </CardContent>
       </Card>

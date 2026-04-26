@@ -67,11 +67,11 @@ export default async function ProjectsPage() {
                       {d.region || "—"} · {(d.industries || []).join("、") || "—"}
                     </p>
                   </CardContent>
-                  <CardFooter className="flex gap-2">
-                    <Button variant="outline" size="sm" asChild>
+                  <CardFooter className="flex flex-col gap-2 sm:flex-row sm:gap-2">
+                    <Button variant="outline" size="sm" className="min-h-10 w-full sm:w-auto" asChild>
                       <Link href={`/projects/${slug}`}>查看詳情</Link>
                     </Button>
-                    <Button size="sm" asChild>
+                    <Button size="sm" className="min-h-10 w-full sm:w-auto" asChild>
                       <Link href={`/projects/${slug}/apply`}>申請加入</Link>
                     </Button>
                   </CardFooter>

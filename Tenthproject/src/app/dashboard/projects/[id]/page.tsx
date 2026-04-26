@@ -46,13 +46,13 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
   const userMap = Object.fromEntries((users || []).map((u) => [u.id, u]));
 
   return (
-    <div className="space-y-6">
+    <div className="min-w-0 space-y-6">
       <div>
         <Link href="/dashboard/projects" className="text-sm text-primary underline">
           ← 返回我的項目
         </Link>
-        <h1 className="mt-2 text-2xl font-bold">審批申請 · {desk.name}</h1>
-        <p className="text-sm text-muted-foreground">
+        <h1 className="mt-2 text-balance break-words text-xl font-bold sm:text-2xl">審批申請 · {desk.name}</h1>
+        <p className="break-all text-sm text-muted-foreground">
           公開頁：<Link href={`/projects/${deskSlug(desk)}`} className="underline">{deskSlug(desk)}</Link>
         </p>
       </div>
@@ -77,7 +77,7 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
               const founderMsg = wx.founder_message?.trim();
               return (
                 <li key={a.id}>
-                  <Card>
+                  <Card className="border-border/80 shadow-sm">
                     <CardHeader>
                       <CardTitle className="text-base">{name}</CardTitle>
                       <p className="text-xs text-muted-foreground">
@@ -132,18 +132,18 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
                         <p className="mt-1 whitespace-pre-wrap text-muted-foreground">{a.statement}</p>
                       </div>
                       {a.status === "pending" ? (
-                        <div className="flex flex-wrap gap-2">
-                          <form action={admitApplicantFormAction}>
+                        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                          <form action={admitApplicantFormAction} className="w-full sm:w-auto">
                             <input type="hidden" name="application_id" value={a.id} />
                             <input type="hidden" name="desk_id" value={params.id} />
-                            <Button type="submit" size="sm">
+                            <Button type="submit" size="sm" className="min-h-10 w-full sm:w-auto">
                               批准
                             </Button>
                           </form>
-                          <form action={rejectApplicantFormAction}>
+                          <form action={rejectApplicantFormAction} className="w-full sm:w-auto">
                             <input type="hidden" name="application_id" value={a.id} />
                             <input type="hidden" name="desk_id" value={params.id} />
-                            <Button type="submit" size="sm" variant="outline">
+                            <Button type="submit" size="sm" variant="outline" className="min-h-10 w-full sm:w-auto">
                               拒絕
                             </Button>
                           </form>

@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 export default function HomePage() {
   return (
     <div className="space-y-24">
-      <section className="relative overflow-hidden rounded-2xl border border-border/80 bg-card px-6 py-16 shadow-soft sm:px-12 sm:py-20">
+      <section className="relative overflow-hidden rounded-2xl border border-border/80 bg-card px-4 py-12 shadow-soft sm:px-10 sm:py-16 md:px-12 md:py-20">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_-10%,hsl(var(--primary)/0.14),transparent)]"
           aria-hidden
@@ -24,20 +24,20 @@ export default function HomePage() {
             <li>審批申請 · 在資料室內安全分享敏感材料</li>
             <li>預約 AI 流程顧問 · Webinar 與課程路徑</li>
           </ul>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="shadow-sm">
+          <div className="mx-auto mt-10 flex w-full max-w-xl flex-col gap-2 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+            <Button asChild size="lg" className="min-h-11 w-full shadow-sm sm:w-auto">
               <Link href="/projects/new">發佈項目</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-border/80 bg-background/60 backdrop-blur">
+            <Button asChild size="lg" variant="outline" className="min-h-11 w-full border-border/80 bg-background/60 backdrop-blur sm:w-auto">
               <Link href="/projects">瀏覽項目</Link>
             </Button>
-            <Button asChild size="lg" variant="secondary" className="shadow-sm">
+            <Button asChild size="lg" variant="secondary" className="min-h-11 w-full shadow-sm sm:w-auto">
               <Link href="/events">報名 Webinar</Link>
             </Button>
-            <Button asChild size="lg" variant="ghost" className="text-muted-foreground">
+            <Button asChild size="lg" variant="ghost" className="min-h-11 w-full text-muted-foreground sm:w-auto">
               <Link href="/consulting/book">預約顧問</Link>
             </Button>
-            <Button asChild size="lg" variant="ghost" className="text-muted-foreground">
+            <Button asChild size="lg" variant="ghost" className="min-h-11 w-full text-muted-foreground sm:w-auto">
               <Link href="/investors">投資者網絡</Link>
             </Button>
           </div>

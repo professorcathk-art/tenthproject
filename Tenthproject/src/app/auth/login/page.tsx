@@ -70,7 +70,7 @@ function LoginForm() {
               required
             />
           </div>
-          <Button type="submit" className="w-full shadow-sm" disabled={loading}>
+          <Button type="submit" className="min-h-11 w-full shadow-sm" disabled={loading}>
             {loading ? "登入中…" : "登入"}
           </Button>
           <p className="text-center text-xs leading-relaxed text-muted-foreground">

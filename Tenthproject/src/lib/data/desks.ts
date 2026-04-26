@@ -12,12 +12,16 @@ export type DeskRow = {
   website_slug?: string | null;
   public_link_slug?: string | null;
   listing_kind?: string | null;
+  listing_format?: string | null;
   listing_stage?: string | null;
   location_mode?: string | null;
+  listing_visibility?: string | null;
   expectations?: string | null;
   description?: string | null;
   funding_needs?: string | null;
   deck_url?: string | null;
+  target_date?: string | null;
+  role_types_summary?: string | null;
   created_at?: string;
 };
 

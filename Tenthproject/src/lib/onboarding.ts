@@ -12,6 +12,14 @@ export async function hasCompletedWebOnboarding(
     .maybeSingle();
   if (error) {
     console.warn("hasCompletedWebOnboarding:", error.message);
+    // 未執行 migration 時勿鎖死全站；有表但查詢失敗時仍要求完成問卷
+    if (
+      error.message?.includes("does not exist") ||
+      error.message?.includes("Could not find the table") ||
+      (error as { code?: string }).code === "42P01"
+    ) {
+      return true;
+    }
     return false;
   }
   return !!data?.user_id;

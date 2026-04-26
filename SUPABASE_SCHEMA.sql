@@ -318,6 +318,9 @@ CREATE POLICY "Anyone can apply" ON public.desk_applications FOR INSERT WITH CHE
 CREATE POLICY "Founders can update applications for own desks" ON public.desk_applications FOR UPDATE USING (
     EXISTS (SELECT 1 FROM public.desks WHERE desks.id = desk_applications.desk_id AND desks.founder_id = auth.uid())
 );
+CREATE POLICY "Applicants update own reopenable applications" ON public.desk_applications FOR UPDATE USING (
+    auth.uid() = applicant_id AND (status = 'pending' OR status = 'rejected' OR status = 'declined')
+) WITH CHECK (auth.uid() = applicant_id AND status = 'pending');
 
 -- DESK MEMBERS policies
 CREATE POLICY "Active members can view desk members" ON public.desk_members FOR SELECT USING (

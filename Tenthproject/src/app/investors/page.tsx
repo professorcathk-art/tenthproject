@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 
 export const metadata = { title: "投資者網絡" };
 
-export default function InvestorsPage({ searchParams }: { searchParams: { error?: string; success?: string } }) {
+export default function InvestorsPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <div>
@@ -17,7 +17,6 @@ export default function InvestorsPage({ searchParams }: { searchParams: { error?
         </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      {searchParams.success ? <p className="text-sm text-green-700">已收到，多謝。</p> : null}
       <Card>
         <CardHeader>
           <CardTitle>登記興趣</CardTitle>

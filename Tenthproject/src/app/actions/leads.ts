@@ -2,6 +2,13 @@
 
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 
+function emailInvalidMessage(email: string): string | null {
+  const e = email.trim();
+  if (!e) return "請填寫電郵。";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) return "請填寫有效的電郵格式。";
+  return null;
+}
+
 async function insertRow(table: string, row: Record<string, unknown>) {
   const admin = createServiceRoleClient();
   if (admin) {
@@ -32,8 +39,10 @@ export async function submitConsultingLead(formData: FormData) {
     notes: String(formData.get("notes") ?? "").trim(),
   };
   if (!row.name || !row.email) return { ok: false as const, error: "請填寫姓名與電郵。" };
+  const badEmail = emailInvalidMessage(row.email);
+  if (badEmail) return { ok: false as const, error: badEmail };
   const err = await insertRow("tp_consulting_leads", row);
-  if (err) return { ok: false as const, error: err };
+  if (err) return { ok: false as const, error: humanizeDbError(err) };
   return { ok: true as const };
 }
 
@@ -53,9 +62,17 @@ export async function submitInvestorLead(formData: FormData) {
     deal_flow_opt_in: String(formData.get("deal_flow_opt_in") ?? "") === "yes",
   };
   if (!row.name || !row.email) return { ok: false as const, error: "請填寫姓名與電郵。" };
+  const badEmail = emailInvalidMessage(row.email);
+  if (badEmail) return { ok: false as const, error: badEmail };
   const err = await insertRow("tp_investor_leads", row);
-  if (err) return { ok: false as const, error: err };
+  if (err) return { ok: false as const, error: humanizeDbError(err) };
   return { ok: true as const };
+}
+
+function humanizeDbError(msg: string): string {
+  if (/permission denied|RLS|row-level security/i.test(msg)) return "暫時無法寫入，請稍後再試或聯絡管理員。";
+  if (/violates foreign key/i.test(msg)) return "關聯資料不存在，請重新整理頁面後再試。";
+  return msg;
 }
 
 export async function submitEventRegistration(formData: FormData) {
@@ -74,8 +91,10 @@ export async function submitEventRegistration(formData: FormData) {
   if (!row.event_id || !row.name || !row.email) {
     return { ok: false as const, error: "請填寫活動與聯絡資料。" };
   }
+  const badEmail = emailInvalidMessage(row.email);
+  if (badEmail) return { ok: false as const, error: badEmail };
   const err = await insertRow("tp_event_registrations", row);
-  if (err) return { ok: false as const, error: err };
+  if (err) return { ok: false as const, error: humanizeDbError(err) };
   return { ok: true as const };
 }
 
@@ -112,7 +131,9 @@ export async function submitContactInquiry(formData: FormData) {
   if (!row.name || !row.email || !row.problem) {
     return { ok: false as const, error: "請填寫姓名、電郵與訊息。" };
   }
+  const badEmail = emailInvalidMessage(row.email);
+  if (badEmail) return { ok: false as const, error: badEmail };
   const err = await insertRow("tp_consulting_leads", row);
-  if (err) return { ok: false as const, error: err };
+  if (err) return { ok: false as const, error: humanizeDbError(err) };
   return { ok: true as const };
 }

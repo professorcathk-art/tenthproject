@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { deskSlug, getDeskBySlug } from "@/lib/data/desks";
+import { listingFormatLabel, meetingModeLabel, visibilityLabel } from "@/lib/field-options";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,6 +39,15 @@ export default async function ProjectDetailPage({
           <div className="flex flex-wrap gap-2">
             <Badge>{desk.listing_kind === "roadshow" ? "路演" : "項目"}</Badge>
             <Badge variant="outline">{desk.status}</Badge>
+            {desk.listing_format ? (
+              <Badge variant="secondary">{listingFormatLabel(desk.listing_format)}</Badge>
+            ) : null}
+            {desk.location_mode ? (
+              <Badge variant="outline">{meetingModeLabel(desk.location_mode)}</Badge>
+            ) : null}
+            {desk.listing_visibility ? (
+              <Badge variant="outline">{visibilityLabel(desk.listing_visibility)}</Badge>
+            ) : null}
           </div>
           <h1 className="mt-3 text-3xl font-bold">{desk.name}</h1>
           <p className="mt-2 text-lg text-muted-foreground">{desk.pitch}</p>
@@ -66,6 +76,26 @@ export default async function ProjectDetailPage({
               <span className="font-semibold text-foreground">資金／資源需求：</span>
               {desk.funding_needs || "—"}
             </p>
+            {desk.deck_url ? (
+              <p>
+                <span className="font-semibold text-foreground">簡報／參考連結：</span>
+                <a href={desk.deck_url} className="text-primary underline" target="_blank" rel="noreferrer">
+                  開啟連結
+                </a>
+              </p>
+            ) : null}
+            {desk.role_types_summary ? (
+              <p>
+                <span className="font-semibold text-foreground">招募角色（概要）：</span>
+                {desk.role_types_summary}
+              </p>
+            ) : null}
+            {desk.target_date ? (
+              <p>
+                <span className="font-semibold text-foreground">截止日期：</span>
+                {desk.target_date}
+              </p>
+            ) : null}
           </CardContent>
         </Card>
         <Card>

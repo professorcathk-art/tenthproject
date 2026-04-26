@@ -198,20 +198,38 @@ export async function applyToDeskAction(formData: FormData) {
     web_extra: extra,
   };
 
-  const { error } = await supabase.from("desk_applications").upsert(payload, {
-    onConflict: "desk_id,applicant_id",
-  });
+  const { data: existing } = await supabase
+    .from("desk_applications")
+    .select("id, status")
+    .eq("desk_id", deskId)
+    .eq("applicant_id", user.id)
+    .maybeSingle();
 
-  if (error) {
-    const noExtra = { ...payload };
-    delete noExtra.web_extra;
-    const { error: err2 } = await supabase.from("desk_applications").upsert(noExtra, {
-      onConflict: "desk_id,applicant_id",
-    });
-    if (err2) {
-      console.error(err2);
-      return fail(err2.message);
-    }
+  const reopenable = new Set(["pending", "rejected", "declined"]);
+  if (existing?.status && !reopenable.has(existing.status)) {
+    return fail("你已加入此項目或申請正在處理中，無法再次提交。");
+  }
+
+  let submitErr: string | null = null;
+  if (existing) {
+    const { error } = await supabase
+      .from("desk_applications")
+      .update({
+        selected_role: selectedRole,
+        statement: fullStatement,
+        status: "pending",
+        web_extra: extra,
+      })
+      .eq("id", existing.id);
+    submitErr = error?.message ?? null;
+  } else {
+    const { error } = await supabase.from("desk_applications").insert(payload);
+    submitErr = error?.message ?? null;
+  }
+
+  if (submitErr) {
+    console.error(submitErr);
+    return fail(submitErr);
   }
   revalidatePath("/projects");
   revalidatePath("/dashboard/applications");

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-type Props = { params: { slug: string }; searchParams: { error?: string; success?: string } };
+type Props = { params: { slug: string }; searchParams: { error?: string } };
 
 export default async function EventRegisterPage({ params, searchParams }: Props) {
   const supabase = await createClient();
@@ -20,7 +20,6 @@ export default async function EventRegisterPage({ params, searchParams }: Props)
     <div className="mx-auto max-w-lg space-y-6">
       <h1 className="text-2xl font-bold">報名：{e.title}</h1>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      {searchParams.success ? <p className="text-sm text-green-700">已收到報名。</p> : null}
       <Card>
         <CardHeader>
           <CardTitle>報名表</CardTitle>

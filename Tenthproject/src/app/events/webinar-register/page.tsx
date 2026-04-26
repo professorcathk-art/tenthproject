@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const metadata = { title: "免費 Webinar 報名" };
 
-export default function WebinarRegisterPage({ searchParams }: { searchParams: { error?: string; success?: string } }) {
+export default function WebinarRegisterPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
     <div className="mx-auto max-w-xl space-y-8">
       <div>
@@ -17,7 +17,6 @@ export default function WebinarRegisterPage({ searchParams }: { searchParams: { 
         </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      {searchParams.success ? <p className="text-sm text-green-700">已收到。感謝報名。</p> : null}
       <Card>
         <CardHeader>
           <CardTitle>報名資料</CardTitle>

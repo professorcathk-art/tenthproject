@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const metadata = { title: "預約顧問" };
 
-export default function ConsultingBookPage({ searchParams }: { searchParams: { error?: string; success?: string } }) {
+export default function ConsultingBookPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
     <div className="mx-auto max-w-xl space-y-6">
       <div>
@@ -16,7 +16,6 @@ export default function ConsultingBookPage({ searchParams }: { searchParams: { e
         <p className="mt-2 text-sm text-muted-foreground">資料寫入 <code className="text-xs">tp_consulting_leads</code>。</p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      {searchParams.success ? <p className="text-sm text-green-700">已收到，我們會盡快聯絡。</p> : null}
       <Card>
         <CardHeader>
           <CardTitle>表單</CardTitle>

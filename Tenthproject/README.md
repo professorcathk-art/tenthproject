@@ -15,7 +15,7 @@ npm run dev
 ## 資料庫
 
 1. 既有 DeskerHK schema 無需改動即可列出／建立 `desks`、申請 `desk_applications`。
-2. Web 專用表與欄位請執行：`supabase/migrations/001_tenthproject_web.sql`（Supabase SQL Editor）。
+2. 依序於 Supabase SQL Editor 執行：`001_tenthproject_web.sql`、`002_web_onboarding_listing_format.sql`、`003_desk_applications_applicant_update.sql`（後者讓申請者可更新被拒／待審之申請，與網頁表單行為一致）。
 
 ## 指令
 

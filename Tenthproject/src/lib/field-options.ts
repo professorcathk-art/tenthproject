@@ -70,6 +70,21 @@ export const VISIBILITY_OPTIONS = [
   },
 ] as const;
 
+export function listingFormatLabel(value: string | null | undefined): string {
+  if (!value) return "";
+  return LISTING_FORMAT_OPTIONS.find((o) => o.value === value)?.label ?? value;
+}
+
+export function meetingModeLabel(value: string | null | undefined): string {
+  if (!value) return "";
+  return MEETING_MODE_OPTIONS.find((o) => o.value === value)?.label ?? value;
+}
+
+export function visibilityLabel(value: string | null | undefined): string {
+  if (!value) return "";
+  return VISIBILITY_OPTIONS.find((o) => o.value === value)?.label ?? value;
+}
+
 export const PHONE_COUNTRY_OPTIONS = [
   { value: "+852", label: "香港 +852" },
   { value: "+86", label: "中國 +86" },

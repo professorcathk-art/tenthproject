@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOutAction } from "@/app/actions/auth";
 import { createClient } from "@/lib/supabase/server";
+import { hasCompletedWebOnboarding } from "@/lib/onboarding";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/auth/login?next=/dashboard");
+
+  const onboarded = await hasCompletedWebOnboarding(supabase, user.id);
+  if (!onboarded) redirect("/onboarding?next=" + encodeURIComponent("/dashboard"));
 
   return (
     <div className="flex flex-col gap-8 lg:flex-row">

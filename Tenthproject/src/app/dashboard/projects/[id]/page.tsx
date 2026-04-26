@@ -6,6 +6,18 @@ import { deskSlug } from "@/lib/data/desks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
+function webExtraRecord(raw: unknown): Record<string, string> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const o = raw as Record<string, unknown>;
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(o)) {
+    if (v == null) continue;
+    if (typeof v === "string") out[k] = v;
+    else out[k] = JSON.stringify(v);
+  }
+  return out;
+}
+
 type Props = { params: { id: string }; searchParams: { error?: string; success?: string } };
 
 export default async function FounderApplicantsPage({ params, searchParams }: Props) {
@@ -21,7 +33,7 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
 
   const { data: apps } = await supabase
     .from("desk_applications")
-    .select("id, applicant_id, selected_role, statement, status, created_at")
+    .select("id, applicant_id, selected_role, statement, status, created_at, web_extra")
     .eq("desk_id", params.id)
     .order("created_at", { ascending: false });
 
@@ -51,9 +63,18 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
       ) : (
         <ul className="space-y-4">
           {(apps || []).map(
-            (a: { id: string; applicant_id: string; selected_role: string; statement: string; status: string }) => {
+            (a: {
+              id: string;
+              applicant_id: string;
+              selected_role: string;
+              statement: string;
+              status: string;
+              web_extra?: unknown;
+            }) => {
               const u = userMap[a.applicant_id];
               const name = u?.display_name || u?.username || a.applicant_id;
+              const wx = webExtraRecord(a.web_extra);
+              const founderMsg = wx.founder_message?.trim();
               return (
                 <li key={a.id}>
                   <Card>
@@ -64,7 +85,52 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
                       </p>
                     </CardHeader>
                     <CardContent className="space-y-3 text-sm">
-                      <p className="whitespace-pre-wrap text-muted-foreground">{a.statement}</p>
+                      {founderMsg ? (
+                        <div className="rounded-lg border border-primary/20 bg-primary/5 p-3">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-primary">給創辦人的留言</p>
+                          <p className="mt-1 whitespace-pre-wrap text-foreground">{founderMsg}</p>
+                        </div>
+                      ) : null}
+                      {wx.whatsapp ? (
+                        <p>
+                          <span className="font-medium text-foreground">WhatsApp：</span>
+                          {wx.whatsapp}
+                        </p>
+                      ) : null}
+                      {wx.background ? (
+                        <p>
+                          <span className="font-medium text-foreground">背景／經驗：</span>
+                          <span className="text-muted-foreground">{wx.background}</span>
+                        </p>
+                      ) : null}
+                      {wx.why_join ? (
+                        <p>
+                          <span className="font-medium text-foreground">加入動機：</span>
+                          <span className="text-muted-foreground">{wx.why_join}</span>
+                        </p>
+                      ) : null}
+                      {wx.value_bring ? (
+                        <p>
+                          <span className="font-medium text-foreground">可貢獻價值：</span>
+                          <span className="text-muted-foreground">{wx.value_bring}</span>
+                        </p>
+                      ) : null}
+                      {wx.portfolio_url ? (
+                        <p>
+                          <span className="font-medium text-foreground">作品／連結：</span>
+                          <span className="break-all text-muted-foreground">{wx.portfolio_url}</span>
+                        </p>
+                      ) : null}
+                      {wx.availability ? (
+                        <p>
+                          <span className="font-medium text-foreground">可配合時間：</span>
+                          <span className="text-muted-foreground">{wx.availability}</span>
+                        </p>
+                      ) : null}
+                      <div>
+                        <p className="text-xs font-semibold text-muted-foreground">完整儲存內容（含格式）</p>
+                        <p className="mt-1 whitespace-pre-wrap text-muted-foreground">{a.statement}</p>
+                      </div>
                       {a.status === "pending" ? (
                         <div className="flex flex-wrap gap-2">
                           <form action={admitApplicantFormAction}>

@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 export const metadata = { title: "聯絡我們" };
 
-export default function ContactPage({ searchParams }: { searchParams: { error?: string; success?: string } }) {
+export default function ContactPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
     <div className="mx-auto max-w-xl space-y-8">
       <div>
@@ -26,9 +26,6 @@ export default function ContactPage({ searchParams }: { searchParams: { error?: 
         </ul>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      {searchParams.success ? (
-        <p className="text-sm font-medium text-primary">已收到訊息，我們會盡快回覆。</p>
-      ) : null}
       <Card>
         <CardHeader>
           <CardTitle>查詢表單</CardTitle>

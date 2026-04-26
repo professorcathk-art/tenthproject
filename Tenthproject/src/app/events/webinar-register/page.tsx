@@ -9,15 +9,15 @@ export const metadata = { title: "免費 Webinar 報名" };
 
 export default function WebinarRegisterPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
-    <div className="mx-auto max-w-xl space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">免費報名 Tenthproject Webinar</h1>
-        <p className="mt-3 text-pretty text-muted-foreground">
+    <div className="mx-auto min-w-0 max-w-xl space-y-8">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.05] via-card to-[#EFFFF4] px-4 py-6 shadow-soft sm:px-6">
+        <h1 className="text-balance text-3xl font-bold tracking-tight text-foreground">免費報名 Tenthproject Webinar</h1>
+        <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
           以實例拆解我們如何結合 AI、快速原型與產品思維，打造可持續變現的網上工具與流程。活動後僅向合適參加者發送付費課程連結，以保持節奏與品質。
         </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card className="border-border/80 shadow-sm">
+      <Card className="border-border/80 shadow-soft">
         <CardHeader>
           <CardTitle>報名資料</CardTitle>
           <CardDescription>提交後你會收到確認與活動詳情（請留意電郵及垃圾郵件匣）。</CardDescription>

@@ -47,12 +47,12 @@ export function ProjectsExplorer({ desks, founderMap }: Props) {
             瀏覽正在招募中的團隊與機會；與 DeskerHK 應用程式共用帳戶，資料即時同步。使用搜尋與行業篩選更快找到適合你的項目。
           </p>
         </div>
-        <Button asChild size="lg" className="h-11 w-full shrink-0 shadow-sm lg:w-auto">
+        <Button asChild size="lg" className="h-11 w-full shrink-0 shadow-soft lg:w-auto">
           <Link href="/projects/new">發佈您的項目與願景</Link>
         </Button>
       </div>
 
-      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-end">
+      <div className="flex flex-col gap-4 rounded-xl border border-border/80 bg-card p-4 shadow-soft sm:flex-row sm:flex-wrap sm:items-end">
         <div className="min-w-0 flex-1 space-y-2">
           <Label htmlFor="project-search" className="text-xs text-muted-foreground">
             搜尋
@@ -159,7 +159,7 @@ export function ProjectsExplorer({ desks, founderMap }: Props) {
                     <Button variant="secondary" size="sm" className="min-h-10 w-full border border-border bg-muted/50 sm:w-auto" asChild>
                       <Link href={`/projects/${slug}`}>深入了解</Link>
                     </Button>
-                    <Button size="sm" className="min-h-10 w-full shadow-sm sm:w-auto" asChild>
+                    <Button size="sm" className="min-h-10 w-full shadow-soft sm:w-auto" asChild>
                       <Link href={`/projects/${slug}/apply`}>申請加入</Link>
                     </Button>
                   </CardFooter>

@@ -32,24 +32,27 @@ export default function CourseCheckoutPage({ params }: { params: { slug: string 
   }
 
   return (
-    <div className="mx-auto max-w-lg space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">課程結帳</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          此頁建議設為 <code className="text-xs">noindex</code>，只向 Webinar 後的對象分享。需設定{" "}
-          <code className="text-xs">STRIPE_SECRET_KEY</code> 與 <code className="text-xs">STRIPE_COURSE_PRICE_ID</code>。
+    <div className="mx-auto min-w-0 max-w-lg space-y-6">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.05] via-card to-card px-4 py-6 shadow-soft sm:px-6">
+        <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground">課程結帳</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          此頁僅向完成 Webinar 篩選後的學員分享；請先登入帳戶再結帳。
+        </p>
+        <p className="mt-3 rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          部署提示：設定 <code className="rounded bg-muted px-1">STRIPE_SECRET_KEY</code> 與{" "}
+          <code className="rounded bg-muted px-1">STRIPE_COURSE_PRICE_ID</code>；建議對此 URL 使用 <code className="rounded bg-muted px-1">noindex</code>。
         </p>
       </div>
-      <Card>
+      <Card className="border-border/80 shadow-soft">
         <CardHeader>
           <CardTitle>Stripe 結帳</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {msg ? <p className="text-sm text-destructive">{msg}</p> : null}
-          <Button type="button" disabled={loading} onClick={pay} className="w-full">
+          <Button type="button" disabled={loading} onClick={pay} className="min-h-11 w-full shadow-soft">
             {loading ? "處理中…" : "使用 Stripe 結帳"}
           </Button>
-          <Button variant="outline" asChild className="w-full">
+          <Button variant="outline" asChild className="min-h-11 w-full">
             <Link href={`/courses/${params.slug}`}>返回課程頁</Link>
           </Button>
         </CardContent>

@@ -35,7 +35,7 @@ export default function HomePage() {
             <li>在資料室內安全交流，保護敏感資訊與節奏</li>
           </ul>
           <div className="mx-auto mt-10 flex w-full max-w-xl flex-col gap-2.5 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
-            <Button asChild size="lg" className="min-h-11 w-full shadow-sm sm:w-auto">
+            <Button asChild size="lg" className="min-h-11 w-full shadow-soft sm:w-auto">
               <Link href="/projects/new">發佈您的項目與願景</Link>
             </Button>
             <Button
@@ -47,7 +47,7 @@ export default function HomePage() {
               <Link href="/projects">瀏覽項目</Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="min-h-11 w-full sm:w-auto">
-              <Link href="/events">報名 Webinar</Link>
+              <Link href="/activities">報名 Webinar</Link>
             </Button>
             <Button asChild size="lg" variant="ghost" className="min-h-11 w-full text-muted-foreground sm:w-auto">
               <Link href="/consulting/book">預約顧問</Link>
@@ -117,7 +117,7 @@ export default function HomePage() {
                 <li>付費課程以 Stripe 解鎖，節奏與品質可控</li>
                 <li>連結只發給對的人，維持學習體驗</li>
               </ul>
-              <Link href="/events" className="inline-block text-sm font-semibold text-primary hover:underline">
+              <Link href="/activities" className="inline-block text-sm font-semibold text-primary hover:underline">
                 深入了解 →
               </Link>
             </CardContent>

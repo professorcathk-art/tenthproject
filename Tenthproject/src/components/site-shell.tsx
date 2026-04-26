@@ -41,8 +41,8 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/events" className="transition-colors hover:text-primary">
-                Webinar
+              <Link href="/activities" className="transition-colors hover:text-primary">
+                分享會登記
               </Link>
             </li>
             <li>

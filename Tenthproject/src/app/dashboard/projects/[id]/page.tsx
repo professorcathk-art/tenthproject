@@ -77,7 +77,7 @@ export default async function FounderApplicantsPage({ params, searchParams }: Pr
               const founderMsg = wx.founder_message?.trim();
               return (
                 <li key={a.id}>
-                  <Card className="border-border/80 shadow-sm">
+                  <Card className="border-border/80 shadow-soft">
                     <CardHeader>
                       <CardTitle className="text-base">{name}</CardTitle>
                       <p className="text-xs text-muted-foreground">

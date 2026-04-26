@@ -17,10 +17,13 @@ export default async function EventRegisterPage({ params, searchParams }: Props)
   if (!e) notFound();
 
   return (
-    <div className="mx-auto max-w-lg space-y-6">
-      <h1 className="text-2xl font-bold">報名：{e.title}</h1>
+    <div className="mx-auto min-w-0 max-w-lg space-y-6">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.05] via-card to-[#EFFFF4] px-4 py-5 shadow-soft sm:px-6">
+        <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground">報名：{e.title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">提交後你會收到確認與活動詳情（請留意電郵及垃圾郵件匣）。</p>
+      </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card>
+      <Card className="border-border/80 shadow-soft">
         <CardHeader>
           <CardTitle>報名表</CardTitle>
         </CardHeader>
@@ -52,12 +55,12 @@ export default async function EventRegisterPage({ params, searchParams }: Props)
               <Label htmlFor="hear_about">如何得知我們</Label>
               <Input id="hear_about" name="hear_about" />
             </div>
-            <div className="flex flex-col gap-2 pt-2 sm:flex-row">
-              <Button type="submit" className="min-h-11 w-full sm:w-auto">
-                送出
-              </Button>
-              <Button variant="outline" type="button" className="min-h-11 w-full sm:w-auto" asChild>
+            <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-end">
+              <Button variant="outline" type="button" className="min-h-11 w-full sm:order-1 sm:w-auto" asChild>
                 <Link href={`/events/${params.slug}`}>返回</Link>
+              </Button>
+              <Button type="submit" className="min-h-11 w-full shadow-soft sm:order-2 sm:w-auto">
+                送出
               </Button>
             </div>
           </form>

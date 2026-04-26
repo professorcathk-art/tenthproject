@@ -11,6 +11,7 @@ const links = [
   { href: "/dashboard/projects", label: "我的項目" },
   { href: "/dashboard/applications", label: "我的申請" },
   { href: "/dashboard/events", label: "活動報名" },
+  { href: "/dashboard/webinar-21day", label: "分享會（21天）" },
   { href: "/dashboard/bookings", label: "顧問紀錄" },
 ];
 

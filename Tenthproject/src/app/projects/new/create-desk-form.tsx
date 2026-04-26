@@ -19,16 +19,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
+import { ReqMark } from "@/components/required-mark";
 
 type RoleRow = { title: string; count: number };
-
-function Req() {
-  return (
-    <span className="text-primary" aria-hidden>
-      *
-    </span>
-  );
-}
 
 function parseRolesClient(raw: string): boolean {
   try {
@@ -125,7 +118,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
       <div>
         <h1 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">分享您的項目願景</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          歡迎使用 Tenthproject。以下分三個步驟填寫；標示 <Req /> 為必填。WhatsApp 僅供平台管理員於必要時聯絡（例如審核），不會公開顯示於項目頁。
+          歡迎使用 Tenthproject。以下分三個步驟填寫；標示 <ReqMark /> 為必填。WhatsApp 僅供平台管理員於必要時聯絡（例如審核），不會公開顯示於項目頁。
         </p>
       </div>
 
@@ -162,14 +155,14 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
               <TabsContent value="1" forceMount className="space-y-6 data-[state=inactive]:hidden">
                 <div className="space-y-2">
                   <Label htmlFor="title">
-                    項目／路演標題 <Req />
+                    項目／路演標題 <ReqMark />
                   </Label>
                   <Input id="title" name="title" placeholder="例：跨境支付 MVP 招募" aria-required />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="listing_kind">
-                    列表類型 <Req />
+                    列表類型 <ReqMark />
                   </Label>
                   <select
                     id="listing_kind"
@@ -188,7 +181,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
 
                 <div className="space-y-2">
                   <Label htmlFor="listing_format">
-                    招募性質 <Req />
+                    招募性質 <ReqMark />
                   </Label>
                   <select
                     id="listing_format"
@@ -213,14 +206,14 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
 
                 <div className="space-y-2">
                   <Label htmlFor="pitch">
-                    精簡電梯簡報 <Req />
+                    精簡電梯簡報 <ReqMark />
                   </Label>
                   <Input id="pitch" name="pitch" maxLength={150} placeholder="一句話說清價值主張與你正在做的事" aria-required />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="description">
-                    完整描述 <Req />
+                    完整描述 <ReqMark />
                   </Label>
                   <Textarea id="description" name="description" rows={5} placeholder="背景、進度、需要什麼協助…" aria-required />
                 </div>
@@ -228,7 +221,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label htmlFor="stage">
-                      階段 <Req />
+                      階段 <ReqMark />
                     </Label>
                     <select
                       id="stage"
@@ -249,7 +242,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="industry">
-                      行業 <Req />
+                      行業 <ReqMark />
                     </Label>
                     <select
                       id="industry"
@@ -272,7 +265,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
 
                 <div className="space-y-2">
                   <Label htmlFor="expectations">
-                    希望找到的人／合作方式 <Req />
+                    希望找到的人／合作方式 <ReqMark />
                   </Label>
                   <Textarea id="expectations" name="expectations" rows={3} placeholder="例：技術合夥人每週 10h、熟悉 React…" aria-required />
                 </div>
@@ -286,7 +279,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                 <div className="space-y-3 rounded-xl border border-border/80 bg-muted/25 p-4">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <Label>
-                      您正在尋找誰？ <Req />
+                      您正在尋找誰？ <ReqMark />
                     </Label>
                     <Button type="button" variant="outline" size="sm" className="w-full shrink-0 sm:w-auto" onClick={addRole}>
                       新增一列
@@ -331,7 +324,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
 
                 <div className="space-y-2">
                   <Label htmlFor="meeting_mode">
-                    聚會／面談形式 <Req />
+                    聚會／面談形式 <ReqMark />
                   </Label>
                   <select
                     id="meeting_mode"
@@ -350,7 +343,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
 
                 <div className="space-y-2">
                   <Label htmlFor="deadline">
-                    招募／合作截止日期 <Req />
+                    招募／合作截止日期 <ReqMark />
                   </Label>
                   <Input id="deadline" name="deadline" type="date" aria-required />
                 </div>
@@ -368,7 +361,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
               <TabsContent value="3" forceMount className="space-y-6 data-[state=inactive]:hidden">
                 <div className="space-y-3 rounded-xl border border-border/80 bg-muted/25 p-4">
                   <Label>
-                    創辦人 WhatsApp（僅限平台管理員聯絡，不公開） <Req />
+                    創辦人 WhatsApp（僅限平台管理員聯絡，不公開） <ReqMark />
                   </Label>
                   <p className="text-xs leading-relaxed text-muted-foreground">
                     用於帳戶安全或法遵必要時由管理員聯絡；不會展示在公開項目頁。
@@ -401,14 +394,14 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
 
                 <div className="space-y-2">
                   <Label htmlFor="deck_url">
-                    簡報／參考連結 <Req />
+                    簡報／參考連結 <ReqMark />
                   </Label>
                   <Input id="deck_url" name="deck_url" type="url" placeholder="https://…" aria-required />
                 </div>
 
                 <div className="space-y-2">
                   <Label htmlFor="visibility">
-                    列表可見度 <Req />
+                    列表可見度 <ReqMark />
                   </Label>
                   <select
                     id="visibility"
@@ -436,7 +429,7 @@ export function CreateDeskForm({ initialError }: { initialError?: string }) {
                   <Button type="button" variant="outline" onClick={() => setTab("2")}>
                     上一步
                   </Button>
-                  <Button type="submit" className="min-h-11 w-full shadow-sm sm:w-auto">
+                  <Button type="submit" className="min-h-11 w-full shadow-soft sm:w-auto">
                     建立項目
                   </Button>
                   <Button variant="secondary" type="button" className="min-h-11 w-full sm:w-auto" asChild>

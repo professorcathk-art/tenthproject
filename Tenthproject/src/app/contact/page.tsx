@@ -9,10 +9,12 @@ export const metadata = { title: "聯絡我們" };
 
 export default function ContactPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
-    <div className="mx-auto max-w-xl space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">聯絡我們</h1>
-        <p className="mt-2 text-muted-foreground">商務查詢、合作提案與一般用戶支援。我們會以繁體中文為主回覆。</p>
+    <div className="mx-auto min-w-0 max-w-xl space-y-8">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.05] via-card to-card px-4 py-6 shadow-soft sm:px-6">
+        <h1 className="text-balance text-3xl font-bold tracking-tight text-foreground">聯絡我們</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          商務查詢、合作提案與一般用戶支援。我們會以繁體中文為主回覆。
+        </p>
         <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
           <li>
             <span className="font-medium text-foreground">電郵</span> — hello@tenthproject.com（建議優先使用下方表單，以便分類跟進）
@@ -26,7 +28,7 @@ export default function ContactPage({ searchParams }: { searchParams: { error?: 
         </ul>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card className="border-border/80 shadow-sm">
+      <Card className="border-border/80 shadow-soft">
         <CardHeader>
           <CardTitle>查詢表單</CardTitle>
         </CardHeader>

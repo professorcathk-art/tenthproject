@@ -40,7 +40,7 @@ function LoginForm() {
   }
 
   return (
-    <Card className="mx-auto max-w-md border-border/80 shadow-soft">
+    <Card className="mx-auto max-w-md border-border/80 shadow-soft ring-1 ring-primary/5">
       <CardHeader>
         <CardTitle className="text-2xl tracking-tight">登入</CardTitle>
         <p className="text-sm text-muted-foreground">使用已註冊電郵與密碼登入，以管理項目與申請。</p>
@@ -70,7 +70,7 @@ function LoginForm() {
               required
             />
           </div>
-          <Button type="submit" className="min-h-11 w-full shadow-sm" disabled={loading}>
+          <Button type="submit" className="min-h-11 w-full shadow-soft" disabled={loading}>
             {loading ? "登入中…" : "登入"}
           </Button>
           <p className="text-center text-xs leading-relaxed text-muted-foreground">

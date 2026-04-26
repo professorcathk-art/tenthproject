@@ -21,12 +21,12 @@ export default async function DataRoomPage({ params }: Props) {
   const member = await userIsDeskMember(supabase, desk.id, user.id);
   if (!founder && !member) {
     return (
-      <div className="mx-auto max-w-lg space-y-4 text-center">
-        <h1 className="text-2xl font-bold">資料室權限不足</h1>
-        <p className="text-muted-foreground">
-          僅限創辦人或已錄取成員（<code className="text-xs">desk_members</code> active）進入。請待創辦人審批申請。
+      <div className="mx-auto max-w-lg space-y-4 rounded-2xl border border-border/80 bg-card p-8 text-center shadow-soft">
+        <h1 className="text-2xl font-bold text-foreground">資料室權限不足</h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          僅限項目創辦人或已獲批的團隊成員進入。若你已提交申請，請待創辦人審批後再試。
         </p>
-        <Link href={`/projects/${deskSlug(desk)}`} className="text-primary underline">
+        <Link href={`/projects/${deskSlug(desk)}`} className="inline-block text-sm font-medium text-primary underline">
           返回項目頁
         </Link>
       </div>
@@ -42,13 +42,13 @@ export default async function DataRoomPage({ params }: Props) {
   const notes = notesRes.error ? [] : notesRes.data || [];
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold">資料室</h1>
-        <p className="text-muted-foreground">{desk.name}</p>
+    <div className="min-w-0 space-y-8">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.05] via-card to-card px-4 py-5 shadow-soft sm:px-6">
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">資料室</h1>
+        <p className="mt-1 text-muted-foreground">{desk.name}</p>
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
+        <Card className="border-border/80 shadow-soft">
           <CardHeader>
             <CardTitle>項目概覽</CardTitle>
           </CardHeader>
@@ -57,13 +57,13 @@ export default async function DataRoomPage({ params }: Props) {
             <p>簡報／連結：{desk.deck_url || desk.funding_needs || "請與創辦人線下分享"}</p>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="border-border/80 shadow-soft">
           <CardHeader>
             <CardTitle>備註與更新</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
             {(notes || []).length === 0 ? (
-              <p>尚無留言。執行 SQL migration 後可使用 <code className="text-xs">tp_data_room_notes</code> 記錄更新。</p>
+              <p>尚無留言。成員與創辦人可在此記錄盡職調查與項目更新（依資料庫設定寫入）。</p>
             ) : (
               <ul className="space-y-3">
                 {(notes || []).map((n: { id: string; body: string; created_at: string }) => (

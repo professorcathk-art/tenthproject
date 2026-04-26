@@ -11,7 +11,7 @@ export default function DashboardHomePage() {
         在此管理你發佈的招募、別人對你項目的申請，以及你本人提交的加入申請。活動報名與顧問紀錄亦可於側欄進入。
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="border-border/80 shadow-sm">
+        <Card className="border-border/80 shadow-soft">
           <CardHeader>
             <CardTitle className="text-base">我的項目</CardTitle>
           </CardHeader>
@@ -21,7 +21,7 @@ export default function DashboardHomePage() {
             </Link>
           </CardContent>
         </Card>
-        <Card className="border-border/80 shadow-sm">
+        <Card className="border-border/80 shadow-soft">
           <CardHeader>
             <CardTitle className="text-base">我的申請</CardTitle>
           </CardHeader>

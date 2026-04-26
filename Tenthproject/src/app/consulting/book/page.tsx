@@ -10,15 +10,16 @@ export const metadata = { title: "預約顧問" };
 
 export default function ConsultingBookPage({ searchParams }: { searchParams: { error?: string } }) {
   return (
-    <div className="mx-auto max-w-xl space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">預約／提交需求</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          填寫後團隊會於工作日檢視，並以電郵或 WhatsApp 與你跟進下一步（通話或書面提案視乎個案）。
+    <div className="mx-auto min-w-0 max-w-xl space-y-6">
+      <div className="rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/[0.06] via-card to-[#EFFFF4] px-4 py-6 shadow-soft sm:px-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary">探索通話</p>
+        <h1 className="mt-2 text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">預約／提交顧問需求</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          填寫後我們會於工作日檢視，並以電郵或 WhatsApp 與你安排探索通話或書面提案（視個案而定）。
         </p>
       </div>
       {searchParams.error ? <p className="text-sm text-destructive">{searchParams.error}</p> : null}
-      <Card className="border-border/80 shadow-sm">
+      <Card className="border-border/80 shadow-soft">
         <CardHeader>
           <CardTitle>顧問需求表</CardTitle>
         </CardHeader>
